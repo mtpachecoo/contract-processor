@@ -1,0 +1,49 @@
+# Build results
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+
+# Visual Studio
+.vs/
+.vscode/
+*.csproj.user
+*.sln.docstates
+.vs/
+
+# User-specific files
+*.user
+*.userosscache
+*.sln.user
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+.env.local
+
+# Package manager
+node_modules/
+package-lock.json
+yarn.lock
+
+# Dependencies
+nuget.exe
+.nuget/
+
+# Test Results
+TestResults/
+*.trx
+
+# Misc
+*.log
+.directory
