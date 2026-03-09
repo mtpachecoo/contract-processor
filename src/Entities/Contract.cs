@@ -12,4 +12,9 @@ public class Contract
         Date = date;
         TotalValue = totalValue;
     }
+
+    public override string ToString()
+    {
+        return "Contract Number: " + Number + ", Date: " + Date.ToString("dd/MM/yyyy") + ", Total Value: " + TotalValue.ToString("F2");
+    }
 }
