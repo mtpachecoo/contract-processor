@@ -1,0 +1,3 @@
+<Solution Name="contract-processor" Version="1.0">
+    <Project Path="ContractProcessor.csproj" />
+</Solution>
