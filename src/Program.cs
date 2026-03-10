@@ -9,37 +9,20 @@ namespace ContractProcessor
         {
             Console.WriteLine("Enter contract data");
             Console.Write("Number: ");
-            if (!int.TryParse(Console.ReadLine(), out int number))
-            {
-                Console.WriteLine("Invalid number");
-                return;
-            }
+            int number = int.Parse(Console.ReadLine());
             Console.Write("Data (dd/MM/yyyy): ");
-            string? dateInput = Console.ReadLine();
-            if (string.IsNullOrEmpty(dateInput) || !DateTime.TryParseExact(dateInput, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime data))
-            {
-                Console.WriteLine("Invalid date");
-                return;
-            }
+            DateTime data = DateTime.ParseExact(Console.ReadLine(), "dd/MM/yyyy", CultureInfo.InvariantCulture);
             Console.Write("Contract value: ");
-            if (!double.TryParse(Console.ReadLine(), CultureInfo.InvariantCulture, out double totalValue))
-            {
-                Console.WriteLine("Invalid value");
-                return;
-            }
+            double totalValue = double.Parse(Console.ReadLine(), CultureInfo.InvariantCulture);
             Console.Write("Enter number of installments: ");
-            if (!int.TryParse(Console.ReadLine(), out int numberOfInstallments))
-            {
-                Console.WriteLine("Invalid number of installments");
-                return;
-            }
+            int numberOfInstallments = int.Parse(Console.ReadLine());
 
             Contract contract = new Contract(number, data, totalValue);
             ContractService contractService = new ContractService(new PaypalService());
             contractService.ProcessContract(contract, numberOfInstallments);
 
             Console.WriteLine("Installments:");
-            foreach (Installment installment in contract.installments)
+            foreach (Installment installment in contract.Installments)
             {
                 Console.WriteLine(installment);
             }

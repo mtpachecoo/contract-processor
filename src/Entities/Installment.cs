@@ -8,5 +8,9 @@ public class Installment
         Amount = amount;
     }
 
+    public override string ToString()
+    {
+        return Date.ToString("dd/MM/yyyy") + " - " + Amount.ToString("F2");
+    }
 
 }

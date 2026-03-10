@@ -7,13 +7,13 @@ public class ContractService
     }
     public void ProcessContract(Contract contract, int month)
     {
-        double parcelas = contract.TotalValue / month;
+        double installment = contract.TotalValue / month;
         for(int i = 1; i <= month; i++)
         {
-           double value = _onlinePaymentService.Interest(parcelas, i);
+           double value = _onlinePaymentService.Interest(installment, i);
            value = _onlinePaymentService.PaymentFee(value);
            DateTime date = contract.Date.AddMonths(i);
-           contract.installments.Add(new Installment(date, value));
+           contract.AddInstallment(new Installment(date, value));
         }
         
     }
