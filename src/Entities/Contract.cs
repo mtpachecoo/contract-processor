@@ -22,4 +22,9 @@ public class Contract
         }
         _installments.Add(installment);
     }
+
+    public override string ToString()
+    {
+        return "Contract Number: " + Number + ", Date: " + Date.ToString("dd/MM/yyyy") + ", Total Value: " + TotalValue.ToString("F2");
+    }
 }
